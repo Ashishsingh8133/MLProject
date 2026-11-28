@@ -42,4 +42,3 @@ def evaluate_model(x_train,y_train,x_test,y_test,models,params):
         return report
     except Exception as e:
         raise CustomException(e,sys)
-
