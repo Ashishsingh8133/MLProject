@@ -15,9 +15,6 @@ def index():
 
 @app.route('/predictdata',methods=['GET','POST'])
 def predict_datapoint():
-
-    print(request.form.to_dict())
-    
     if request.method=='GET':
         return render_template('home.html')
     else:

@@ -1,111 +1,412 @@
-<html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Predictor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2, #6dd5ed);
+            background-size: 300% 300%;
+            animation: gradientMove 12s ease infinite;
+            padding: 40px 20px;
+            color: #222;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 35px;
+        }
+
+        .header .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #f1f1f1;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(15px);
+        }
+
+        .section-heading {
+            margin-bottom: 30px;
+        }
+
+        .section-heading h2 {
+            font-size: 25px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .mb-3 {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 15px;
+            background-color: #f9fafc;
+            transition: 0.3s;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 0 4px rgba(118, 75, 162, 0.12);
+            background: white;
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        .score-section {
+            margin-top: 35px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+
+        .score-section h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .score-input {
+            position: relative;
+        }
+
+        .score-input input {
+            padding-right: 60px;
+        }
+
+        .score-suffix {
+            position: absolute;
+            right: 15px;
+            top: 42px;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 30px;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.35);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .result-container {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+            animation: fadeIn 0.7s ease;
+        }
+
+        .result-container h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .result-value {
+            font-size: 42px;
+            font-weight: bold;
+            color: #4b36a8;
+            margin-top: 10px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            .main-card {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 29px;
+            }
+
+            .form-grid,
+            .score-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
 <body>
-    <div class="login">
-       <h1>Student Exam Performance Indicator</h1>
-   
-       <form action="{{ url_for('predict_datapoint')}}" method="post">
-        <h1>
-            <legend>Student Exam Performance Prediction</legend>
-        </h1>
-        <div class="mb-3">
-            <label class="form-label">Gender</label>
-            <select class="form-control" name="gender" placeholder="Enter you Gender" required>
-                <option class="placeholder" selected disabled value="">Select your Gender</option>
-                <option value="male">
-                    Male
-                </option>
-                <option value="female">
-                    Female
-                </option>
-            </select>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="icon">🎓</div>
+            <h1>Student Performance Predictor</h1>
+            <p>Discover your predicted mathematics performance</p>
         </div>
-        <div class="mb-3">
-            <label class="form-label">Race or Ethnicity</label>
-            <select class="form-control" name="race_ethnicity" placeholder="Enter you ethnicity" required>
-                <option class="placeholder" selected disabled value="">Select Ethnicity</option>
-                <option value="group A">
-                    Group A
-                </option>
-                <option value="group B">
-                    Group B
-                </option>
-                <option value="group C">
-                    Group C
-                </option>
-                <option value="group D">
-                    Group D
-                </option>
-                <option value="group E">
-                    Group E
-                </option>
-            </select>
+
+        <div class="main-card">
+
+            <div class="section-heading">
+                <h2>Student Information</h2>
+                <p>Enter the student's details below to generate a prediction.</p>
+            </div>
+
+            <form action="{{ url_for('predict_datapoint')}}" method="post">
+
+                <div class="form-grid">
+
+                    <div class="mb-3">
+                        <label class="form-label">Gender</label>
+
+                        <select class="form-control" name="gender" required>
+                            <option selected disabled value="">Select your Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Race or Ethnicity</label>
+
+                        <select class="form-control" name="race_ethnicity" required>
+                            <option selected disabled value="">Select Ethnicity</option>
+                            <option value="group A">Group A</option>
+                            <option value="group B">Group B</option>
+                            <option value="group C">Group C</option>
+                            <option value="group D">Group D</option>
+                            <option value="group E">Group E</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Parental Level of Education</label>
+
+                        <select class="form-control" name="parental_level_of_education" required>
+                            <option selected disabled value="">Select Parent Education</option>
+                            <option value="associate's degree">Associate's degree</option>
+                            <option value="bachelor's degree">Bachelor's degree</option>
+                            <option value="high school">High school</option>
+                            <option value="master's degree">Master's degree</option>
+                            <option value="some college">Some college</option>
+                            <option value="some high school">Some high school</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Lunch Type</label>
+
+                        <select class="form-control" name="lunch" required>
+                            <option selected disabled value="">Select Lunch Type</option>
+                            <option value="free/reduced">Free/Reduced</option>
+                            <option value="standard">Standard</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Test Preparation Course</label>
+
+                        <select class="form-control" name="test_preparation_course" required>
+                            <option selected disabled value="">Select Test Course</option>
+                            <option value="none">None</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="score-section">
+
+                    <h3>📊 Academic Scores</h3>
+
+                    <div class="score-grid">
+
+                        <div class="mb-3 score-input">
+                            <label class="form-label">Reading Score</label>
+
+                            <input
+                                class="form-control"
+                                type="number"
+                                name="reading_score"
+                                placeholder="Enter Reading score"
+                                min="0"
+                                max="100"
+                                required
+                            >
+
+                            <span class="score-suffix">/ 100</span>
+                        </div>
+
+                        <div class="mb-3 score-input">
+                            <label class="form-label">Writing Score</label>
+
+                            <input
+                                class="form-control"
+                                type="number"
+                                name="writing_score"
+                                placeholder="Enter Writing score"
+                                min="0"
+                                max="100"
+                                required
+                            >
+
+                            <span class="score-suffix">/ 100</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <input
+                    class="btn"
+                    type="submit"
+                    value="🚀 Predict Mathematics Score"
+                >
+
+            </form>
+
+            {% if results is not none %}
+            <div class="result-container">
+                <h3>✨ Prediction Result</h3>
+                <p>Your predicted mathematics score is</p>
+
+                <div class="result-value">
+                    {{ results }}
+                </div>
+            </div>
+            {% endif %}
+
         </div>
-        <div class="mb-3">
-            <label class="form-label">Parental Level of Education</label>
-            <select class="form-control" name="parental_level_of_education"
-                placeholder="Enter you Parent Education" required>
-                <option class="placeholder" selected disabled value="">Select Parent Education</option>
-                <option value="associate's degree">
-                    associate's degree
-                </option>
-                <option value="bachelor's degree">
-                    bachelor's degree
-                </option>
-                <option value="high school">
-                    high school
-                </option>
-                <option value="master's degree">
-                    master's degree
-                </option>
-                <option value="some college">
-                    some college
-                </option>
-                <option value="some high school">
-                    some high school
-                </option>
-            </select>
+
+        <div class="footer">
+            <p>Student Exam Performance Prediction | Powered by Machine Learning</p>
         </div>
-        <div class="mb-3">
-            <label class="form-label">Lunch Type</label>
-            <select class="form-control" name="lunch" placeholder="Enter you Lunch" required>
-                <option class="placeholder" selected disabled value="">Select Lunch Type</option>
-                <option value="free/reduced">
-                    free/reduced
-                </option>
-                <option value="standard">
-                    standard
-                </option>
-            </select>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Test preparation Course</label>
-            <select class="form-control" name="test_preparation_course" placeholder="Enter you Course"
-                required>
-                <option class="placeholder" selected disabled value="">Select Test_course</option>
-                <option value="none">
-                    None
-                </option>
-                <option value="completed">
-                    Completed
-                </option>
-            </select>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Writing Score out of 100</label>
-            <input class="form-control" type="number" name="reading_score"
-                placeholder="Enter your Reading score" min='0' max='100' />
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Reading Score out of 100</label>
-            <input class="form-control" type="number" name="writing_score"
-                placeholder="Enter your Writing Score" min='0' max='100' />
-        </div>
-        <div class="mb-3">
-            <input class="btn btn-primary" type="submit" value="Predict your Maths Score" required />
-        </div>
-    </form>
-    <h2>
-       THE  prediction is {{results}}
-    </h2>
-   <body>
+
+    </div>
+
+    <script>
+        // Add interactive feedback when the form is submitted
+        const form = document.querySelector("form");
+        const button = document.querySelector(".btn");
+
+        form.addEventListener("submit", function () {
+            button.value = "⏳ Generating Prediction...";
+            button.style.opacity = "0.8";
+        });
+
+        // Prevent scores outside the allowed range
+        const scoreInputs = document.querySelectorAll('input[type="number"]');
+
+        scoreInputs.forEach(function(input) {
+            input.addEventListener("input", function() {
+                if (this.value > 100) {
+                    this.value = 100;
+                }
+
+                if (this.value < 0) {
+                    this.value = 0;
+                }
+            });
+        });
+    </script>
+
+</body>
 </html>
