@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Web Experience</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2, #ff758c);
+            background-size: 300% 300%;
+            animation: gradientMove 8s ease infinite;
+            color: white;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+        }
+
+        nav h2 {
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffe082;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 8%;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 60px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: #ffe082;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #f1f1f1;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #ffe082;
+            color: #333;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Card */
+        .card {
+            width: 350px;
+            padding: 35px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            transform: rotate(-2deg) translateY(-10px);
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .card p {
+            line-height: 1.7;
+            margin-bottom: 20px;
+            color: #f4f4f4;
+        }
+
+        .card .emoji {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .card button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #ff758c;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card button:hover {
+            background: #ff4d6d;
+            transform: scale(1.05);
+        }
+
+        /* Features */
+        .features {
+            padding: 30px 8% 70px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .feature-box {
+            flex: 1;
+            min-width: 220px;
+            max-width: 300px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .feature-box:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-8px);
+        }
+
+        .feature-box h3 {
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        .feature-box p {
+            line-height: 1.6;
+            color: #f1f1f1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #eee;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 50px 6%;
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .features {
+                padding: 20px 6% 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>✨ ColorFlow</h2>
+
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+            <h1>Explore a <span>Creative</span> World</h1>
+
+            <p>
+                Welcome to a vibrant digital experience where creativity,
+                innovation and imagination come together.
+                Discover something extraordinary and make every moment colourful.
+            </p>
+
+            <a href="#features" class="btn">Discover More →</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🚀</div>
+
+            <h2>Start Your Journey</h2>
+
+            <p>
+                Build, explore and create amazing experiences.
+                The possibilities are endless when creativity meets technology.
+            </p>
+
+            <button onclick="showMessage()">Let's Explore!</button>
+        </div>
+
+    </section>
+
+    <section class="features" id="features">
+
+        <div class="feature-box">
+            <h3>🎨 Creativity</h3>
+            <p>Bring your ideas to life with colourful and inspiring experiences.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>⚡ Innovation</h3>
+            <p>Discover new possibilities and explore the power of technology.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>🌟 Inspiration</h3>
+            <p>Turn your imagination into something extraordinary every day.</p>
+        </div>
+
+    </section>
+
+    <footer id="about">
+        <p>© 2026 ColorFlow | Designed with creativity ❤️</p>
+    </footer>
+
+    <script>
+        function showMessage() {
+            alert("Welcome to ColorFlow! 🚀 Let your creativity shine!");
+        }
+    </script>
+
+</body>
+</html>
+

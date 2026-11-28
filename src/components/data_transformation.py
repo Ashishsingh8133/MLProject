@@ -39,7 +39,7 @@ class DataTransformation:
 
             cat_pipeline=Pipeline(
                 steps=[
-                    ("imputer",SimpleImputer(strategy='most_frequent')),
+                    ("imputer",SimpleImputer(strategy='most_frequent',missing_values=None)),
                     ("OneHotEncode",OneHotEncoder()),
                    
                 ]
