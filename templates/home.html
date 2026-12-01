@@ -16,9 +16,12 @@
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea, #764ba2, #6dd5ed);
-            background-size: 300% 300%;
-            animation: gradientMove 12s ease infinite;
+            background-image: linear-gradient(rgba(20, 30, 55, 0.30), rgba(20, 30, 55, 0.30)),
+                              url("{{ url_for('static', filename='image.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             padding: 40px 20px;
             color: #222;
         }
